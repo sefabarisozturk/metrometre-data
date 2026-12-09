@@ -215,14 +215,14 @@ HEADER_CSS = """/* ── Ortak başlık (scripts/hat_sayfalari.py · site_heade
 #logo-link { display:flex; align-items:center; gap:12px; text-decoration:none; height:36px; min-width:0; }
 #logo-link:hover { text-decoration:none; }
 #logo-img { height:26px; width:auto; display:block; flex-shrink:0; }
-#logo-fallback { display:none; font-size:17px; font-weight:700; color:var(--text); letter-spacing:-0.03em; }
+#logo-fallback { display:none; font-size:18px; font-weight:600; color:var(--text); letter-spacing:-0.03em; }
 #logo-fallback span { font-weight:400; color:var(--text-muted); }
-#logo-tagline { font-size:10px; font-weight:500; color:var(--text-dim); letter-spacing:.02em; line-height:1.35;
+#logo-tagline { font-size:11px; font-weight:500; color:var(--text-dim); letter-spacing:.02em; line-height:1.35;
   padding-left:12px; border-left:1px solid var(--border); }
 .site-nav { display:flex; align-items:center; gap:8px; flex-shrink:0; }
-.nav-btn { position:relative; display:inline-flex; align-items:center; gap:7px; height:32px; padding:0 13px 0 11px;
+.nav-btn { position:relative; display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 12px 0 12px;
   border:1px solid var(--border-2); border-radius:99px; background:transparent; color:var(--text);
-  font-family:var(--font); font-size:12px; font-weight:600; letter-spacing:-0.01em; line-height:1; white-space:nowrap;
+  font-family:var(--font); font-size:12px; font-weight:600;  line-height:1; white-space:nowrap;
   text-decoration:none; flex-shrink:0; transition:border-color .15s, color .15s, background .15s; }
 .nav-btn svg { width:15px; height:15px; flex-shrink:0; }
 .nav-btn:hover { border-color:var(--accent); color:var(--accent); background:#FEF2F2; text-decoration:none; }
@@ -1184,7 +1184,7 @@ TEMPLATE = r'''<!DOCTYPE html>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">{ld}</script>
 <style>
 *, *::before, *::after {{ box-sizing:border-box; margin:0; padding:0; }}
@@ -1207,9 +1207,9 @@ a:hover {{ text-decoration:underline; }}
 {header_css}
 
 /* ── Sayfa içi düğmeler ── */
-.btn {{ display:inline-flex; align-items:center; gap:7px; height:32px; padding:0 13px 0 11px;
+.btn {{ display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 12px 0 12px;
   border:1px solid var(--border-2); border-radius:99px; background:transparent; color:var(--text);
-  font-family:var(--font); font-size:12px; font-weight:600; letter-spacing:-0.01em; white-space:nowrap; cursor:pointer;
+  font-family:var(--font); font-size:12px; font-weight:600;  white-space:nowrap; cursor:pointer;
   transition:border-color .15s, color .15s, background .15s, box-shadow .15s; flex-shrink:0; }}
 .btn:hover {{ border-color:var(--accent); color:var(--accent); background:#FEF2F2; text-decoration:none; }}
 .btn.primary {{ border-color:var(--accent); background:var(--accent); color:#fff; }}
@@ -1222,10 +1222,10 @@ a:hover {{ text-decoration:underline; }}
 .crumbs span[aria-hidden] {{ color:var(--border-2); }}
 .panel {{ background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; }}
 .pad {{ padding:16px 18px; }}
-.sec-lbl {{ font-size:10px; font-weight:700; color:var(--text-dim); letter-spacing:.05em; text-transform:uppercase; margin:0 2px 8px; }}
+.sec-lbl {{ font-size:11px; font-weight:600; color:var(--text-dim);  margin:0 2px 8px; }}
 .sec-note {{ font-weight:500; text-transform:none; letter-spacing:0; }}
-.prose {{ font-size:13.5px; line-height:1.65; color:var(--text-muted); }}
-.tag {{ font-size:10px; font-weight:600; padding:1px 6px; border-radius:4px; white-space:nowrap; }}
+.prose {{ font-size:13px; line-height:1.65; color:var(--text-muted); }}
+.tag {{ font-size:11px; font-weight:600; padding:1px 6px; border-radius:4px; white-space:nowrap; }}
 .tag-accent {{ background:#FEF2F2; color:var(--accent); }}
 .card-chip {{ font-size:11px; color:var(--text-dim); }}
 
@@ -1234,7 +1234,7 @@ a:hover {{ text-decoration:underline; }}
   display:inline-flex; align-items:center; justify-content:center; background:#F0F0F0; border:1.5px solid var(--border); }}
 .line-icon img {{ width:100%; height:100%; object-fit:cover; display:block; }}
 .icon-fb {{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; border-radius:50%;
-  font-size:9px; font-weight:700; color:#fff; letter-spacing:-0.04em; }}
+  font-size:11px; font-weight:600; color:#fff;  }}
 .icon-fb[hidden] {{ display:none; }}
 
 /* ── Yerleşim: masaüstünde künye + grafik solda, güzergâh sağda (ilk ekranda üçü birlikte) ── */
@@ -1249,52 +1249,52 @@ main {{ max-width:1100px; margin:0 auto; padding:calc(var(--header-h) + 12px) 16
 /* ── Künye ── */
 .hero {{ display:grid; grid-template-columns:minmax(0,1fr); }}
 .hero.has-cd {{ grid-template-columns:minmax(0,1fr) 196px; }}
-.hero-main {{ padding:18px 20px 16px; display:flex; flex-direction:column; gap:9px; min-width:0; }}
+.hero-main {{ padding:18px 20px 16px; display:flex; flex-direction:column; gap:8px; min-width:0; }}
 .eyebrow {{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }}
 .title-row {{ display:flex; align-items:center; gap:12px; }}
-h1 {{ font-size:24px; font-weight:700; line-height:1.18; letter-spacing:-0.03em; text-wrap:balance; }}
-.sub {{ font-size:12px; color:var(--text-dim); margin-top:3px; }}
-.dek {{ font-size:13.5px; line-height:1.6; color:var(--text-muted); max-width:62ch; }}
+h1 {{ font-size:24px; font-weight:600; line-height:1.18; letter-spacing:-0.03em; text-wrap:balance; }}
+.sub {{ font-size:12px; color:var(--text-dim); margin-top:4px; }}
+.dek {{ font-size:13px; line-height:1.6; color:var(--text-muted); max-width:62ch; }}
 .actions {{ display:flex; gap:8px; flex-wrap:wrap; margin-top:2px; }}
 .actions .btn:not(.primary) {{ width:32px; padding:0; justify-content:center; }}
 .actions .btn:not(.primary) .lbl {{ display:none; }}
 .side {{ border-left:1px solid var(--border); background:var(--surface-2); padding:16px 16px 14px;
   display:flex; flex-direction:column; justify-content:space-between; gap:10px; min-width:0; }}
-.cd-head {{ font-size:11px; font-weight:700; }}
+.cd-head {{ font-size:11px; font-weight:600; }}
 .cd-num {{ display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; }}
-.cd-num b {{ font-size:56px; line-height:.9; font-weight:700; letter-spacing:-0.05em; color:var(--accent); }}
+.cd-num b {{ font-size:56px; line-height:.9; font-weight:600; letter-spacing:-0.05em; color:var(--accent); }}
 .cd-num > span {{ font-size:15px; font-weight:600; color:var(--text-muted); }}
-.side.month .cd-num b, .side.pace .cd-num b {{ font-size:34px; letter-spacing:-0.03em; color:var(--text); }}
+.side.month .cd-num b, .side.pace .cd-num b {{ font-size:32px; letter-spacing:-0.03em; color:var(--text); }}
 .side.month.moved .cd-num b {{ color:var(--accent); }}
 .side.pace.flat .cd-num b {{ color:var(--text-dim); }}
 .side.service .cd-num b {{ color:var(--text); }}
-.cd-foot {{ font-size:11.5px; color:var(--text-muted); line-height:1.4; }}
+.cd-foot {{ font-size:11px; color:var(--text-muted); line-height:1.4; }}
 .cd-foot strong {{ color:var(--text); }}
 .cd-foot s {{ color:var(--text-dim); }}
-.steps {{ list-style:none; display:flex; flex-direction:column; gap:5px; }}
+.steps {{ list-style:none; display:flex; flex-direction:column; gap:4px; }}
 .steps li {{ font-size:12px; color:var(--text-dim); display:flex; align-items:center; gap:8px; }}
 .steps li::before {{ content:""; width:9px; height:9px; border-radius:50%; border:1.5px solid var(--border-2); background:#fff; flex-shrink:0; }}
 .steps li.done::before {{ background:var(--text-muted); border-color:var(--text-muted); }}
-.steps li.cur {{ color:var(--text); font-weight:700; }}
+.steps li.cur {{ color:var(--text); font-weight:600; }}
 .steps li.cur::before {{ background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px #FEF2F2; }}
 .metrics {{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--border); }}
-.metric {{ padding:10px 8px 9px; display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center; min-width:0; }}
+.metric {{ padding:10px 8px 8px; display:flex; flex-direction:column; align-items:center; gap:4px; text-align:center; min-width:0; }}
 .metric:not(:last-child) {{ border-right:1px solid var(--border); }}
-.metric-val {{ font-size:16px; font-weight:700; line-height:1.15; }}
-.metric-lbl {{ font-size:9px; font-weight:600; color:var(--text-dim); letter-spacing:.04em; text-transform:uppercase; }}
-.metric-sub {{ font-size:10.5px; color:var(--text-dim); line-height:1.3; }}
+.metric-val {{ font-size:15px; font-weight:600; line-height:1.15; }}
+.metric-lbl {{ font-size:11px; font-weight:600; color:var(--text-dim);  }}
+.metric-sub {{ font-size:11px; color:var(--text-dim); line-height:1.3; }}
 .er-stats {{ display:grid; grid-template-columns:1fr 1fr; }}
 .er-stat {{ padding:14px 18px 12px; display:flex; flex-direction:column; gap:4px; min-width:0; }}
 .er-stat + .er-stat {{ border-left:1px solid var(--border); }}
 .er-num {{ display:flex; align-items:baseline; gap:6px; }}
-.er-num b {{ font-size:30px; font-weight:700; line-height:1; letter-spacing:-0.04em; }}
+.er-num b {{ font-size:32px; font-weight:600; line-height:1; letter-spacing:-0.04em; }}
 .er-num span {{ font-size:13px; font-weight:600; color:var(--text-muted); }}
-.er-lbl {{ display:flex; align-items:center; gap:6px; font-size:9px; font-weight:600; color:var(--text-dim); letter-spacing:.04em; text-transform:uppercase; }}
+.er-lbl {{ display:flex; align-items:center; gap:6px; font-size:11px; font-weight:600; color:var(--text-dim);  }}
 .er-lbl i {{ width:8px; height:8px; border-radius:2px; background:var(--er); flex-shrink:0; }}
 .er-sub {{ font-size:11px; color:var(--text-dim); line-height:1.35; }}
 .er-bar {{ height:6px; margin:2px 18px 0; border-radius:3px; background:var(--border); overflow:hidden; }}
 .er-bar i {{ display:block; height:100%; min-width:2px; background:var(--er); border-radius:3px 0 0 3px; }}
-.er-foot {{ padding:10px 18px 11px; font-size:11px; color:var(--text-dim); }}
+.er-foot {{ padding:10px 18px 12px; font-size:11px; color:var(--text-dim); }}
 .er-foot a {{ color:var(--text-muted); text-decoration:underline; text-underline-offset:2px; white-space:nowrap; }}
 
 /* ── Grafik ── */
@@ -1308,30 +1308,30 @@ h1 {{ font-size:24px; font-weight:700; line-height:1.18; letter-spacing:-0.03em;
 .chart-wrap.c-mob {{ display:none; }}
 .chart {{ width:100%; height:auto; display:block; overflow:visible; }}
 .chart .grid {{ stroke:#EDEDED; stroke-width:1; }}
-.chart .tick {{ font-size:10.5px; fill:var(--text-dim); font-variant-numeric:tabular-nums; }}
-.chart .endlbl {{ font-size:12px; font-weight:700; fill:var(--text); }}
+.chart .tick {{ font-size:11px; fill:var(--text-dim); font-variant-numeric:tabular-nums; }}
+.chart .endlbl {{ font-size:12px; font-weight:600; fill:var(--text); }}
 .chart .hit {{ fill:transparent; cursor:crosshair; }}
 .chart .xhair {{ stroke:var(--border-2); stroke-width:1; }}
-.tip {{ position:absolute; pointer-events:none; background:var(--text); color:#fff; font-size:11.5px; line-height:1.4; z-index:5;
-  padding:6px 9px; border-radius:6px; transform:translate(-50%, calc(-100% - 12px)); white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,.18); }}
+.tip {{ position:absolute; pointer-events:none; background:var(--text); color:#fff; font-size:11px; line-height:1.4; z-index:5;
+  padding:6px 8px; border-radius:6px; transform:translate(-50%, calc(-100% - 12px)); white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,.18); }}
 .tip b {{ font-size:13px; }}
 .tip span {{ color:#CFCFCF; }}
 .chart-foot {{ display:flex; gap:12px; align-items:baseline; justify-content:space-between; margin-top:4px; flex-wrap:wrap; }}
 .chart-note {{ font-size:11px; color:var(--text-dim); }}
 .tbl {{ font-size:12px; }}
-.tbl summary {{ cursor:pointer; color:var(--text-muted); font-weight:600; font-size:11.5px; }}
+.tbl summary {{ cursor:pointer; color:var(--text-muted); font-weight:600; font-size:11px; }}
 .tbl[open] {{ flex-basis:100%; order:2; }}
 .tbl table {{ width:100%; border-collapse:collapse; margin-top:6px; }}
-.tbl th, .tbl td {{ text-align:left; padding:5px 6px; border-bottom:1px solid var(--border); font-variant-numeric:tabular-nums; }}
+.tbl th, .tbl td {{ text-align:left; padding:4px 6px; border-bottom:1px solid var(--border); font-variant-numeric:tabular-nums; }}
 .tbl caption {{ text-align:left; font-size:11px; color:var(--text-dim); padding:2px 0 4px; }}
-.tbl th {{ font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:var(--text-dim); }}
+.tbl th {{ font-size:11px; color:var(--text-dim); }}
 
 /* ── Açılış seyri ── */
 .seyir {{ list-style:none; display:flex; flex-wrap:wrap; gap:8px 22px; align-items:center; }}
 .sy-row {{ position:relative; display:flex; flex-direction:column; gap:2px; padding:8px 12px; border:1px solid var(--border); border-radius:8px; background:var(--surface-2); }}
 .sy-row + .sy-row::before {{ content:"→"; position:absolute; left:-17px; top:50%; transform:translateY(-50%); color:var(--text-dim); }}
-.sy-when {{ font-size:10.5px; color:var(--text-dim); }}
-.sy-val {{ font-size:14px; font-weight:700; }}
+.sy-when {{ font-size:11px; color:var(--text-dim); }}
+.sy-val {{ font-size:15px; font-weight:600; }}
 .sy-row.moved {{ border-color:#F3C9C6; background:#FEF2F2; }}
 .sy-row.moved .sy-val {{ color:var(--accent); }}
 
@@ -1342,8 +1342,8 @@ h1 {{ font-size:24px; font-weight:700; line-height:1.18; letter-spacing:-0.03em;
 .mini-map .ctx {{ fill:none; stroke:#C9C9C9; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }}
 .mini-map .ctx.plan {{ stroke:#D4D4D4; stroke-width:1.5; stroke-dasharray:4 3; }}
 .mini-map .akt-ic.plan {{ opacity:.55; }}
-.mini-map .akt-ic .fb text {{ font-weight:700; fill:#fff; letter-spacing:-0.04em; }}
-.mini-map .st-n {{ font-size:9.5px; font-weight:700; fill:var(--text); }}
+.mini-map .akt-ic .fb text {{ font-weight:600; fill:#fff;  }}
+.mini-map .st-n {{ font-size:11px; font-weight:600; fill:var(--text); }}
 .mini-map .st.on circle {{ fill:var(--line); }}
 .stations {{ list-style:none; padding:4px 0; }}
 .stations:empty {{ display:none; }}
@@ -1354,52 +1354,52 @@ h1 {{ font-size:24px; font-weight:700; line-height:1.18; letter-spacing:-0.03em;
 .stations li:last-child::before {{ bottom:50%; }}
 .stations li.on {{ background:var(--surface-2); }}
 .st-badge {{ position:relative; z-index:1; width:22px; height:22px; border-radius:50%; background:#fff; border:2px solid var(--c);
-  display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; }}
-.st-ad {{ font-size:12.5px; font-weight:600; }}
+  display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; }}
+.st-ad {{ font-size:12px; font-weight:600; }}
 .st-akt {{ grid-column:2; display:flex; gap:4px; flex-wrap:wrap; }}
 .st-akt:empty {{ display:none; }}
-.akt {{ display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:600; padding:1px 7px 1px 2px;
+.akt {{ display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:600; padding:1px 8px 1px 2px;
   border:1px solid var(--border); border-radius:99px; color:var(--text); background:#fff; }}
 .akt .line-icon {{ border-width:1px; }}
 .akt em {{ font-style:normal; font-weight:500; color:var(--text-dim); }}
 .akt.plan {{ color:var(--text-muted); background:var(--surface-2); }}
-.route-foot {{ border-top:1px solid var(--border); padding:9px 14px; display:flex; flex-direction:column; gap:3px;
+.route-foot {{ border-top:1px solid var(--border); padding:8px 14px; display:flex; flex-direction:column; gap:4px;
   font-size:11px; color:var(--text-dim); }}
 
 /* ── Aylık gelişmeler ── */
 .gelismeler {{ list-style:none; }}
-.gl-item {{ padding:15px 18px; }}
+.gl-item {{ padding:16px 18px; }}
 .gl-item + .gl-item {{ border-top:1px solid var(--border); }}
 .gl-head {{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }}
-.gl-head h3 {{ font-size:14px; font-weight:700; margin-right:4px; }}
+.gl-head h3 {{ font-size:15px; font-weight:600; margin-right:4px; }}
 /* Eski aylar: tek satır (ay · yüzde · notun başı), tıklayınca tam metin */
 .gl-old {{ padding:0; }}
 .gl-old summary {{ list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; min-width:0;
-  padding:11px 40px 11px 18px; position:relative; }}
+  padding:12px 40px 12px 18px; position:relative; }}
 .gl-old summary::-webkit-details-marker {{ display:none; }}
 .gl-old summary::after {{ content:"+"; position:absolute; right:18px; top:50%; transform:translateY(-50%); font-size:18px; color:var(--text-dim); }}
 .gl-old details[open] summary::after {{ content:"−"; }}
 .gl-old summary:hover .gl-ozet {{ color:var(--text-muted); }}
-.gl-old h3 {{ font-size:13.5px; font-weight:700; white-space:nowrap; flex:none; width:7.4em; }}
+.gl-old h3 {{ font-size:13px; font-weight:600; white-space:nowrap; flex:none; width:7.4em; }}
 .gl-old .chip {{ flex:none; white-space:nowrap; }}
 .gl-old .chip.warn {{ flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; }}
 .gl-ozet {{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; color:var(--text-dim); }}
 .gl-old details[open] .gl-ozet {{ visibility:hidden; }}
-.gl-old .prose {{ padding:0 18px 15px; }}
+.gl-old .prose {{ padding:0 18px 16px; }}
 @media (max-width:480px) {{ .gl-ozet {{ display:none; }} }}
-.chip {{ font-size:10.5px; font-weight:600; padding:1px 7px; border-radius:99px; background:var(--surface-2); border:1px solid var(--border); }}
+.chip {{ font-size:11px; font-weight:600; padding:1px 8px; border-radius:99px; background:var(--surface-2); border:1px solid var(--border); }}
 .chip.muted {{ color:var(--text-dim); font-weight:500; }}
 .chip.warn {{ background:#FEF2F2; border-color:#F3C9C6; color:var(--accent); }}
-.chip s {{ color:var(--text-dim); font-weight:500; margin-left:3px; }}
+.chip s {{ color:var(--text-dim); font-weight:500; margin-left:4px; }}
 
 /* ── SSS ── */
 .faq + .faq {{ border-top:1px solid var(--border); }}
-.faq summary {{ list-style:none; cursor:pointer; padding:13px 40px 13px 18px; position:relative; }}
+.faq summary {{ list-style:none; cursor:pointer; padding:12px 40px 12px 18px; position:relative; }}
 .faq summary::-webkit-details-marker {{ display:none; }}
 .faq summary::after {{ content:"+"; position:absolute; right:18px; top:50%; transform:translateY(-50%); font-size:18px; color:var(--text-dim); }}
 .faq[open] summary::after {{ content:"−"; }}
-.faq summary h3 {{ font-size:13.5px; font-weight:600; }}
-.faq p {{ padding:0 18px 15px; }}
+.faq summary h3 {{ font-size:13px; font-weight:600; }}
+.faq p {{ padding:0 18px 16px; }}
 
 /* ── Diğer hatlar ── */
 .others {{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; }}
@@ -1407,8 +1407,8 @@ h1 {{ font-size:24px; font-weight:700; line-height:1.18; letter-spacing:-0.03em;
   background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; color:var(--text); }}
 .oth:hover {{ border-color:var(--border-2); text-decoration:none; }}
 .oth .line-icon {{ grid-row:1 / 3; }}
-.oth-txt {{ font-size:12.5px; line-height:1.35; min-width:0; }}
-.oth-il {{ font-size:10px; font-weight:600; color:var(--text-dim); border:1px solid var(--border); border-radius:4px; padding:0 4px; margin-left:2px; }}
+.oth-txt {{ font-size:12px; line-height:1.35; min-width:0; }}
+.oth-il {{ font-size:11px; font-weight:600; color:var(--text-dim); border:1px solid var(--border); border-radius:4px; padding:0 4px; margin-left:2px; }}
 .oth-sub {{ display:block; font-size:11px; color:var(--text-dim); }}
 .oth-bar {{ grid-column:2; height:4px; border-radius:2px; background:#EDEDED; margin-top:6px; overflow:hidden; }}
 .oth-bar i {{ display:block; height:100%; background:var(--text-muted); border-radius:2px; }}
@@ -1433,8 +1433,8 @@ footer {{ max-width:1100px; margin:0 auto; padding:4px 16px 32px; font-size:11px
   .er-num b {{ font-size:24px; }}
   .er-sub {{ display:none; }}
   .er-bar {{ margin:0 14px; }}
-  .er-foot {{ padding:9px 14px 10px; }}
-  h1 {{ font-size:20px; }}
+  .er-foot {{ padding:8px 14px 10px; }}
+  h1 {{ font-size:18px; }}
   .title-row .line-icon {{ --s:36px !important; }}
   .dek {{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; font-size:13px; }}
   .actions .btn {{ height:36px; }}
@@ -1443,15 +1443,15 @@ footer {{ max-width:1100px; margin:0 auto; padding:4px 16px 32px; font-size:11px
   .side {{ border-left:0; border-top:1px solid var(--border); flex-direction:row; align-items:center; padding:10px 16px; gap:12px; }}
   .side .cd-head {{ max-width:84px; }}
   .side .cd-num {{ flex-wrap:nowrap; }}
-  .side .cd-num b {{ font-size:34px; }}
-  .side.month .cd-num b, .side.pace .cd-num b {{ font-size:22px; }}
+  .side .cd-num b {{ font-size:32px; }}
+  .side.month .cd-num b, .side.pace .cd-num b {{ font-size:24px; }}
   .side .cd-foot {{ max-width:150px; text-align:right; font-size:11px; }}
   .side.phase {{ flex-direction:column; align-items:stretch; }}
   .side.phase .steps {{ flex-direction:row; flex-wrap:wrap; gap:6px 10px; }}
   .side.phase .cd-foot {{ max-width:none; text-align:left; }}
-  .metric {{ padding:8px 4px 7px; }}
-  .metric-val {{ font-size:13.5px; }}
-  .metric-lbl {{ font-size:8.5px; }}
+  .metric {{ padding:8px 4px 8px; }}
+  .metric-val {{ font-size:13px; }}
+  .metric-lbl {{ font-size:11px; }}
   .metric-sub {{ display:none; }}
   .chart-panel {{ padding:10px 12px 8px; }}
   .chart-wrap.c-desk {{ display:none; }}
@@ -1765,7 +1765,7 @@ PAGE_BULTEN_INDEX = """<!DOCTYPE html>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
 :root { --bg:#F0F0F0; --surface:#FFFFFF; --surface-2:#F7F7F7; --border:#E4E4E4; --border-2:#D1D1D1; --text:#111111;
@@ -1777,41 +1777,41 @@ a { color:var(--accent); text-decoration:none; }
 {{HEADER_CSS}}
 main { max-width:760px; margin:0 auto; padding:calc(var(--header-h) + 22px) 16px 40px; display:flex; flex-direction:column; gap:24px; }
 .panel { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
-.intro h1 { font-size:26px; letter-spacing:-0.03em; line-height:1.15; }
-.intro p { font-size:14px; color:var(--text-muted); line-height:1.6; margin-top:6px; max-width:60ch; }
-.follow { font-size:12.5px; color:var(--text-dim); margin:0 2px; }
+.intro h1 { font-size:24px; letter-spacing:-0.03em; line-height:1.15; }
+.intro p { font-size:15px; color:var(--text-muted); line-height:1.6; margin-top:6px; max-width:60ch; }
+.follow { font-size:12px; color:var(--text-dim); margin:0 2px; }
 .follow a:hover { text-decoration:underline; }
 /* Son sayı: yalnızca tipografiyle öne çıkar */
 .feat { padding:24px 26px 22px; display:flex; flex-direction:column; gap:10px; }
-.tag { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
-.feat-ay { font-size:32px; font-weight:700; line-height:1.1; letter-spacing:-0.035em; margin-top:-2px; }
+.tag { font-size:11px; font-weight:600;  color:var(--accent); }
+.feat-ay { font-size:32px; font-weight:600; line-height:1.1; letter-spacing:-0.035em; margin-top:-2px; }
 .feat-ay a { color:var(--text); }
 .feat-ay a:hover { color:var(--accent); }
-.feat-title { font-size:16px; font-weight:600; line-height:1.4; color:var(--text); text-wrap:balance; }
-.feat-dek { font-size:14px; line-height:1.65; color:var(--text-muted); max-width:62ch; }
+.feat-title { font-size:15px; font-weight:600; line-height:1.4; color:var(--text); text-wrap:balance; }
+.feat-dek { font-size:15px; line-height:1.65; color:var(--text-muted); max-width:62ch; }
 .feat-foot { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:6px; }
-.cta { display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:700; color:var(--accent); }
+.cta { display:inline-flex; align-items:center; gap:6px; font-size:15px; font-weight:600; color:var(--accent); }
 .cta:hover { text-decoration:underline; }
-.feat-date { font-size:12.5px; color:var(--text-dim); }
+.feat-date { font-size:12px; color:var(--text-dim); }
 /* Önceki sayılar */
-.sec-lbl { font-size:11px; font-weight:700; color:var(--text-dim); letter-spacing:.05em; text-transform:uppercase; margin:0 2px 10px; }
+.sec-lbl { font-size:11px; font-weight:600; color:var(--text-dim);  margin:0 2px 10px; }
 .yil + .yil { margin-top:16px; }
-.yil h3 { font-size:13px; font-weight:700; color:var(--text-muted); margin:0 2px 8px; }
+.yil h3 { font-size:13px; font-weight:600; color:var(--text-muted); margin:0 2px 8px; }
 .rows { list-style:none; }
 .rows li + li { border-top:1px solid var(--border); }
 .row { display:grid; grid-template-columns:96px minmax(0,1fr) auto; gap:14px; align-items:center; padding:14px 18px; color:var(--text); }
 .row:hover { background:var(--surface-2); }
-.row-ay { font-size:15px; font-weight:700; }
-.row-title { display:block; font-size:14.5px; font-weight:600; line-height:1.35; }
-.row-dek { display:block; font-size:12.5px; color:var(--text-dim); line-height:1.45; margin-top:3px;
+.row-ay { font-size:15px; font-weight:600; }
+.row-title { display:block; font-size:15px; font-weight:600; line-height:1.35; }
+.row-dek { display:block; font-size:12px; color:var(--text-dim); line-height:1.45; margin-top:4px;
   overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-.row-arrow { font-size:20px; color:var(--text-dim); }
-.empty { padding:22px 24px; color:var(--text-muted); font-size:14px; }
+.row-arrow { font-size:18px; color:var(--text-dim); }
+.empty { padding:22px 24px; color:var(--text-muted); font-size:15px; }
 @media (max-width:640px) {
   main { gap:18px; padding-top:calc(var(--header-h) + 16px); }
-  .intro h1 { font-size:22px; }
+  .intro h1 { font-size:24px; }
   .feat { padding:18px 18px 18px; }
-  .feat-ay { font-size:26px; }
+  .feat-ay { font-size:24px; }
   .feat-title { font-size:15px; }
   .row { grid-template-columns:minmax(0,1fr) auto; padding:12px 14px; gap:8px 10px; }
   .row-ay { grid-column:1 / -1; font-size:13px; color:var(--text-muted); }
@@ -1871,7 +1871,7 @@ PAGE_HATLAR = """<!DOCTYPE html>
 <link rel="alternate" type="application/rss+xml" title="metrometre — aylık ilerleme güncellemeleri" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
 :root { --bg:#F0F0F0; --surface:#FFFFFF; --surface-2:#F7F7F7; --border:#E4E4E4; --border-2:#D1D1D1; --text:#111111;
@@ -1882,27 +1882,27 @@ a { color:var(--accent); text-decoration:none; }
 {{HEADER_CSS}}
 main { max-width:900px; margin:0 auto; padding:calc(var(--header-h) + 22px) 16px 40px; display:flex; flex-direction:column; gap:26px; }
 h1 { font-size:24px; letter-spacing:-0.03em; line-height:1.2; }
-.lead { font-size:14px; color:var(--text-muted); line-height:1.6; max-width:68ch; margin-top:8px; }
+.lead { font-size:15px; color:var(--text-muted); line-height:1.6; max-width:68ch; margin-top:8px; }
 .il > h2 { font-size:18px; letter-spacing:-0.02em; margin:0 2px 10px; }
 .il section + section { margin-top:16px; }
-.grp { font-size:10px; font-weight:700; color:var(--text-dim); letter-spacing:.05em; text-transform:uppercase; margin:0 2px 8px; }
+.grp { font-size:11px; font-weight:600; color:var(--text-dim);  margin:0 2px 8px; }
 .grp span { font-weight:500; margin-left:4px; }
 .list { list-style:none; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
 .list a { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto; column-gap:10px; align-items:center;
   background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; color:var(--text); height:100%; }
 .list a:hover { border-color:var(--border-2); }
 .list .line-icon { grid-row:1 / 3; }
-.t { font-size:12.5px; line-height:1.35; min-width:0; }
+.t { font-size:12px; line-height:1.35; min-width:0; }
 .s { display:block; font-size:11px; color:var(--text-dim); }
 .bar { grid-column:2; height:4px; border-radius:2px; background:#EDEDED; margin-top:6px; overflow:hidden; }
 .bar i { display:block; height:100%; background:var(--text-muted); border-radius:2px; }
 .line-icon { width:var(--s); height:var(--s); border-radius:50%; overflow:hidden; flex-shrink:0; display:inline-flex;
   align-items:center; justify-content:center; background:#F0F0F0; border:1.5px solid var(--border); }
 .line-icon img { width:100%; height:100%; object-fit:cover; display:block; }
-.icon-fb { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700; color:#fff; }
+.icon-fb { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:#fff; }
 .icon-fb[hidden] { display:none; }
 .method { font-size:12px; color:var(--text-dim); line-height:1.6; max-width:90ch; }
-@media (max-width:640px) { .list { grid-template-columns:minmax(0,1fr); } h1 { font-size:20px; } }
+@media (max-width:640px) { .list { grid-template-columns:minmax(0,1fr); } h1 { font-size:18px; } }
 </style>
 </head>
 <body>
@@ -1941,7 +1941,7 @@ PAGE_HAKKINDA = """<!DOCTYPE html>
 <link rel="alternate" type="application/rss+xml" title="metrometre — aylık ilerleme güncellemeleri" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","url":"https://metrometre.com/hakkinda/","inLanguage":"tr-TR","name":"metrometre hakkında","isPartOf":{"@type":"WebSite","name":"metrometre","url":"https://metrometre.com/"},"publisher":{"@type":"Organization","name":"metrometre","url":"https://metrometre.com/","email":"iletisim@metrometre.com","sameAs":["https://x.com/metrometrecom","https://www.instagram.com/metrometrecom/"]},"author":{"@type":"Person","name":"Barış Öztürk","url":"https://x.com/sefabarisozturk","sameAs":["https://www.linkedin.com/in/sefabarisozturk/","https://github.com/sefabarisozturk"]}}</script>
 <style>
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
@@ -1954,14 +1954,14 @@ a:hover { text-decoration:underline; }
 {{HEADER_CSS}}
 main { max-width:680px; margin:0 auto; padding:calc(var(--header-h) + 22px) 16px 40px; }
 .panel { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:24px 26px; }
-h1 { font-size:22px; letter-spacing:-0.03em; margin-bottom:14px; }
-h2 { font-size:12px; font-weight:700; color:var(--text); margin:20px 0 6px; text-transform:uppercase; letter-spacing:.04em; }
-p { font-size:14px; color:var(--text-muted); line-height:1.7; }
+h1 { font-size:24px; letter-spacing:-0.03em; margin-bottom:14px; }
+h2 { font-size:12px; font-weight:600; color:var(--text); margin:20px 0 6px; }
+p { font-size:15px; color:var(--text-muted); line-height:1.7; }
 p + p { margin-top:8px; }
 strong { color:var(--text); }
-.src-legend { display:flex; flex-direction:column; gap:7px; margin-top:10px; }
-.src-legend-row { display:flex; align-items:flex-start; gap:8px; font-size:12.5px; line-height:1.5; color:var(--text-muted); }
-.src-badge { display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:600; line-height:1; padding:4px 8px;
+.src-legend { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.src-legend-row { display:flex; align-items:flex-start; gap:8px; font-size:12px; line-height:1.5; color:var(--text-muted); }
+.src-badge { display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:600; line-height:1; padding:4px 8px;
   border-radius:99px; white-space:nowrap; flex-shrink:0; margin-top:1px; }
 .src-dot { width:6px; height:6px; border-radius:50%; background:currentColor; flex-shrink:0; }
 .src-bilgi { background:#ECFDF5; color:#065F46; } .src-resmi { background:#EFF6FF; color:#1E40AF; }
@@ -1995,7 +1995,7 @@ PAGE_404 = """<!DOCTYPE html>
 <link rel="icon" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
 :root { --bg:#F0F0F0; --surface:#FFFFFF; --border:#E4E4E4; --border-2:#D1D1D1; --text:#111111;
@@ -2006,22 +2006,22 @@ a { color:var(--accent); text-decoration:none; }
 {{HEADER_CSS}}
 main { max-width:760px; margin:0 auto; padding:calc(var(--header-h) + 28px) 16px 40px; display:flex; flex-direction:column; gap:22px; }
 .panel { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 24px; }
-.code { font-size:12px; font-weight:700; color:var(--accent); letter-spacing:.06em; }
+.code { font-size:12px; font-weight:600; color:var(--accent); letter-spacing:.06em; }
 h1 { font-size:24px; letter-spacing:-0.03em; margin:6px 0 8px; }
-p { font-size:14px; color:var(--text-muted); line-height:1.6; max-width:60ch; }
+p { font-size:15px; color:var(--text-muted); line-height:1.6; max-width:60ch; }
 .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
 .btn { display:inline-flex; align-items:center; height:34px; padding:0 14px; border:1px solid var(--border-2); border-radius:99px;
-  color:var(--text); font-weight:600; font-size:12.5px; }
+  color:var(--text); font-weight:600; font-size:12px; }
 .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-.sec-lbl { font-size:10px; font-weight:700; color:var(--text-dim); letter-spacing:.05em; text-transform:uppercase; margin:0 2px 8px; }
+.sec-lbl { font-size:11px; font-weight:600; color:var(--text-dim);  margin:0 2px 8px; }
 .others { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
 .oth { display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; color:var(--text); }
 .oth:hover { border-color:var(--border-2); }
-.oth-txt { font-size:12.5px; line-height:1.35; }
+.oth-txt { font-size:12px; line-height:1.35; }
 .line-icon { width:var(--s); height:var(--s); border-radius:50%; overflow:hidden; flex-shrink:0; display:inline-flex;
   align-items:center; justify-content:center; background:#F0F0F0; border:1.5px solid var(--border); }
 .line-icon img { width:100%; height:100%; object-fit:cover; display:block; }
-.icon-fb { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700; color:#fff; }
+.icon-fb { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:#fff; }
 .icon-fb[hidden] { display:none; }
 @media (max-width:640px) { .others { grid-template-columns:minmax(0,1fr); } }
 </style>

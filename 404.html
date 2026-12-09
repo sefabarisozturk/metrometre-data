@@ -18,7 +18,7 @@
 <link rel="icon" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
 :root { --bg:#F0F0F0; --surface:#FFFFFF; --border:#E4E4E4; --border-2:#D1D1D1; --text:#111111;
@@ -33,14 +33,14 @@ a { color:var(--accent); text-decoration:none; }
 #logo-link { display:flex; align-items:center; gap:12px; text-decoration:none; height:36px; min-width:0; }
 #logo-link:hover { text-decoration:none; }
 #logo-img { height:26px; width:auto; display:block; flex-shrink:0; }
-#logo-fallback { display:none; font-size:17px; font-weight:700; color:var(--text); letter-spacing:-0.03em; }
+#logo-fallback { display:none; font-size:18px; font-weight:600; color:var(--text); letter-spacing:-0.03em; }
 #logo-fallback span { font-weight:400; color:var(--text-muted); }
-#logo-tagline { font-size:10px; font-weight:500; color:var(--text-dim); letter-spacing:.02em; line-height:1.35;
+#logo-tagline { font-size:11px; font-weight:500; color:var(--text-dim); letter-spacing:.02em; line-height:1.35;
   padding-left:12px; border-left:1px solid var(--border); }
 .site-nav { display:flex; align-items:center; gap:8px; flex-shrink:0; }
-.nav-btn { position:relative; display:inline-flex; align-items:center; gap:7px; height:32px; padding:0 13px 0 11px;
+.nav-btn { position:relative; display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 12px 0 12px;
   border:1px solid var(--border-2); border-radius:99px; background:transparent; color:var(--text);
-  font-family:var(--font); font-size:12px; font-weight:600; letter-spacing:-0.01em; line-height:1; white-space:nowrap;
+  font-family:var(--font); font-size:12px; font-weight:600;  line-height:1; white-space:nowrap;
   text-decoration:none; flex-shrink:0; transition:border-color .15s, color .15s, background .15s; }
 .nav-btn svg { width:15px; height:15px; flex-shrink:0; }
 .nav-btn:hover { border-color:var(--accent); color:var(--accent); background:#FEF2F2; text-decoration:none; }
@@ -64,22 +64,22 @@ a { color:var(--accent); text-decoration:none; }
 }
 main { max-width:760px; margin:0 auto; padding:calc(var(--header-h) + 28px) 16px 40px; display:flex; flex-direction:column; gap:22px; }
 .panel { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:26px 24px; }
-.code { font-size:12px; font-weight:700; color:var(--accent); letter-spacing:.06em; }
+.code { font-size:12px; font-weight:600; color:var(--accent); letter-spacing:.06em; }
 h1 { font-size:24px; letter-spacing:-0.03em; margin:6px 0 8px; }
-p { font-size:14px; color:var(--text-muted); line-height:1.6; max-width:60ch; }
+p { font-size:15px; color:var(--text-muted); line-height:1.6; max-width:60ch; }
 .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
 .btn { display:inline-flex; align-items:center; height:34px; padding:0 14px; border:1px solid var(--border-2); border-radius:99px;
-  color:var(--text); font-weight:600; font-size:12.5px; }
+  color:var(--text); font-weight:600; font-size:12px; }
 .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-.sec-lbl { font-size:10px; font-weight:700; color:var(--text-dim); letter-spacing:.05em; text-transform:uppercase; margin:0 2px 8px; }
+.sec-lbl { font-size:11px; font-weight:600; color:var(--text-dim);  margin:0 2px 8px; }
 .others { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
 .oth { display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; color:var(--text); }
 .oth:hover { border-color:var(--border-2); }
-.oth-txt { font-size:12.5px; line-height:1.35; }
+.oth-txt { font-size:12px; line-height:1.35; }
 .line-icon { width:var(--s); height:var(--s); border-radius:50%; overflow:hidden; flex-shrink:0; display:inline-flex;
   align-items:center; justify-content:center; background:#F0F0F0; border:1.5px solid var(--border); }
 .line-icon img { width:100%; height:100%; object-fit:cover; display:block; }
-.icon-fb { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:700; color:#fff; }
+.icon-fb { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:#fff; }
 .icon-fb[hidden] { display:none; }
 @media (max-width:640px) { .others { grid-template-columns:minmax(0,1fr); } }
 </style>

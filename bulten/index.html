@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
 :root { --bg:#F0F0F0; --surface:#FFFFFF; --surface-2:#F7F7F7; --border:#E4E4E4; --border-2:#D1D1D1; --text:#111111;
@@ -47,14 +47,14 @@ a { color:var(--accent); text-decoration:none; }
 #logo-link { display:flex; align-items:center; gap:12px; text-decoration:none; height:36px; min-width:0; }
 #logo-link:hover { text-decoration:none; }
 #logo-img { height:26px; width:auto; display:block; flex-shrink:0; }
-#logo-fallback { display:none; font-size:17px; font-weight:700; color:var(--text); letter-spacing:-0.03em; }
+#logo-fallback { display:none; font-size:18px; font-weight:600; color:var(--text); letter-spacing:-0.03em; }
 #logo-fallback span { font-weight:400; color:var(--text-muted); }
-#logo-tagline { font-size:10px; font-weight:500; color:var(--text-dim); letter-spacing:.02em; line-height:1.35;
+#logo-tagline { font-size:11px; font-weight:500; color:var(--text-dim); letter-spacing:.02em; line-height:1.35;
   padding-left:12px; border-left:1px solid var(--border); }
 .site-nav { display:flex; align-items:center; gap:8px; flex-shrink:0; }
-.nav-btn { position:relative; display:inline-flex; align-items:center; gap:7px; height:32px; padding:0 13px 0 11px;
+.nav-btn { position:relative; display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 12px 0 12px;
   border:1px solid var(--border-2); border-radius:99px; background:transparent; color:var(--text);
-  font-family:var(--font); font-size:12px; font-weight:600; letter-spacing:-0.01em; line-height:1; white-space:nowrap;
+  font-family:var(--font); font-size:12px; font-weight:600;  line-height:1; white-space:nowrap;
   text-decoration:none; flex-shrink:0; transition:border-color .15s, color .15s, background .15s; }
 .nav-btn svg { width:15px; height:15px; flex-shrink:0; }
 .nav-btn:hover { border-color:var(--accent); color:var(--accent); background:#FEF2F2; text-decoration:none; }
@@ -78,41 +78,41 @@ a { color:var(--accent); text-decoration:none; }
 }
 main { max-width:760px; margin:0 auto; padding:calc(var(--header-h) + 22px) 16px 40px; display:flex; flex-direction:column; gap:24px; }
 .panel { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
-.intro h1 { font-size:26px; letter-spacing:-0.03em; line-height:1.15; }
-.intro p { font-size:14px; color:var(--text-muted); line-height:1.6; margin-top:6px; max-width:60ch; }
-.follow { font-size:12.5px; color:var(--text-dim); margin:0 2px; }
+.intro h1 { font-size:24px; letter-spacing:-0.03em; line-height:1.15; }
+.intro p { font-size:15px; color:var(--text-muted); line-height:1.6; margin-top:6px; max-width:60ch; }
+.follow { font-size:12px; color:var(--text-dim); margin:0 2px; }
 .follow a:hover { text-decoration:underline; }
 /* Son sayı: yalnızca tipografiyle öne çıkar */
 .feat { padding:24px 26px 22px; display:flex; flex-direction:column; gap:10px; }
-.tag { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
-.feat-ay { font-size:32px; font-weight:700; line-height:1.1; letter-spacing:-0.035em; margin-top:-2px; }
+.tag { font-size:11px; font-weight:600;  color:var(--accent); }
+.feat-ay { font-size:32px; font-weight:600; line-height:1.1; letter-spacing:-0.035em; margin-top:-2px; }
 .feat-ay a { color:var(--text); }
 .feat-ay a:hover { color:var(--accent); }
-.feat-title { font-size:16px; font-weight:600; line-height:1.4; color:var(--text); text-wrap:balance; }
-.feat-dek { font-size:14px; line-height:1.65; color:var(--text-muted); max-width:62ch; }
+.feat-title { font-size:15px; font-weight:600; line-height:1.4; color:var(--text); text-wrap:balance; }
+.feat-dek { font-size:15px; line-height:1.65; color:var(--text-muted); max-width:62ch; }
 .feat-foot { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:6px; }
-.cta { display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:700; color:var(--accent); }
+.cta { display:inline-flex; align-items:center; gap:6px; font-size:15px; font-weight:600; color:var(--accent); }
 .cta:hover { text-decoration:underline; }
-.feat-date { font-size:12.5px; color:var(--text-dim); }
+.feat-date { font-size:12px; color:var(--text-dim); }
 /* Önceki sayılar */
-.sec-lbl { font-size:11px; font-weight:700; color:var(--text-dim); letter-spacing:.05em; text-transform:uppercase; margin:0 2px 10px; }
+.sec-lbl { font-size:11px; font-weight:600; color:var(--text-dim);  margin:0 2px 10px; }
 .yil + .yil { margin-top:16px; }
-.yil h3 { font-size:13px; font-weight:700; color:var(--text-muted); margin:0 2px 8px; }
+.yil h3 { font-size:13px; font-weight:600; color:var(--text-muted); margin:0 2px 8px; }
 .rows { list-style:none; }
 .rows li + li { border-top:1px solid var(--border); }
 .row { display:grid; grid-template-columns:96px minmax(0,1fr) auto; gap:14px; align-items:center; padding:14px 18px; color:var(--text); }
 .row:hover { background:var(--surface-2); }
-.row-ay { font-size:15px; font-weight:700; }
-.row-title { display:block; font-size:14.5px; font-weight:600; line-height:1.35; }
-.row-dek { display:block; font-size:12.5px; color:var(--text-dim); line-height:1.45; margin-top:3px;
+.row-ay { font-size:15px; font-weight:600; }
+.row-title { display:block; font-size:15px; font-weight:600; line-height:1.35; }
+.row-dek { display:block; font-size:12px; color:var(--text-dim); line-height:1.45; margin-top:4px;
   overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-.row-arrow { font-size:20px; color:var(--text-dim); }
-.empty { padding:22px 24px; color:var(--text-muted); font-size:14px; }
+.row-arrow { font-size:18px; color:var(--text-dim); }
+.empty { padding:22px 24px; color:var(--text-muted); font-size:15px; }
 @media (max-width:640px) {
   main { gap:18px; padding-top:calc(var(--header-h) + 16px); }
-  .intro h1 { font-size:22px; }
+  .intro h1 { font-size:24px; }
   .feat { padding:18px 18px 18px; }
-  .feat-ay { font-size:26px; }
+  .feat-ay { font-size:24px; }
   .feat-title { font-size:15px; }
   .row { grid-template-columns:minmax(0,1fr) auto; padding:12px 14px; gap:8px 10px; }
   .row-ay { grid-column:1 / -1; font-size:13px; color:var(--text-muted); }
