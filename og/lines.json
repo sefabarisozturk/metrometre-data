@@ -588,11 +588,11 @@
   "49": {
    "acilis": "Haziran 2027",
    "ad": "Pendik Merkez-Fevzi Çakmak",
-   "card": "bf5db8ef69",
+   "card": "8d194d13aa",
    "durum": "3",
    "kod": "M10",
-   "pct": 91.0,
-   "ym": "2026-09"
+   "pct": 93.0,
+   "ym": "2026-11"
   },
   "5": {
    "acilis": "26 Şubat 2024",
@@ -657,11 +657,11 @@
   "6": {
    "acilis": "19 Aralık 2026",
    "ad": "Göztepe-Ümraniye Metro Hattı",
-   "card": "5b4a9ecf7b",
+   "card": "8fca7f69a8",
    "durum": "3",
    "kod": "M12",
-   "pct": 96.0,
-   "ym": "2026-10"
+   "pct": 98.0,
+   "ym": "2026-11"
   },
   "60": {
    "acilis": "20 Haziran 2026",
@@ -702,11 +702,11 @@
   "66": {
    "acilis": "Belirsiz",
    "ad": "Yenidoğan-Emek Metro Hattı",
-   "card": "3620265123",
+   "card": "e2abb421f4",
    "durum": "4",
    "kod": "M13",
    "pct": 8.25,
-   "ym": "2026-10"
+   "ym": "2026-11"
   },
   "67": {
    "acilis": "22 Mayıs 2026",
@@ -738,11 +738,11 @@
   "70": {
    "acilis": "Haziran 2027",
    "ad": "Tavşantepe-Kaynarca Merkez",
-   "card": "da2e5bcf2d",
+   "card": "55ef31b2d0",
    "durum": "3",
    "kod": "M4",
-   "pct": 91.0,
-   "ym": "2026-09"
+   "pct": 93.0,
+   "ym": "2026-11"
   },
   "71": {
    "acilis": "2030 sonrası",
@@ -775,5 +775,5 @@
    "kod": "M4"
   }
  },
- "veri_donemi": "2026-10"
+ "veri_donemi": "2026-11"
 }
