@@ -672,11 +672,11 @@
   "61": {
    "acilis": "Aralık 2026",
    "ad": "Darıca Sahil-Gebze OSB Metro Hattı",
-   "card": "859234dd72",
+   "card": "397bd53163",
    "durum": "3",
    "kod": "M1 (Kocaeli)",
-   "pct": 96.0,
-   "ym": "2026-09"
+   "pct": 98.7,
+   "ym": "2026-10"
   },
   "62": {
    "acilis": "2030 sonrası",
@@ -693,11 +693,11 @@
   "64": {
    "acilis": "Aralık 2027",
    "ad": "Altunizade-Bosna Bulvarı Metro Hattı",
-   "card": "6cb03deb34",
+   "card": "7bcc2a7d21",
    "durum": "3",
    "kod": "M14",
-   "pct": 76.0,
-   "ym": "2026-09"
+   "pct": 78.0,
+   "ym": "2026-10"
   },
   "66": {
    "acilis": "Belirsiz",
