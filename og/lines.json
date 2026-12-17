@@ -3,11 +3,11 @@
   "1": {
    "acilis": "Aralık 2029",
    "ad": "Kirazlı-Halkalı Üniversite",
-   "card": "836053f349",
+   "card": "696286be63",
    "durum": "3",
    "kod": "M1B",
-   "pct": 25.97,
-   "ym": "2026-10"
+   "pct": 27.0,
+   "ym": "2026-11"
   },
   "10": {
    "acilis": "29 Aralık 1990",
@@ -519,11 +519,11 @@
   "38": {
    "acilis": "Haziran 2028",
    "ad": "Feshane-Bayrampaşa Tramvay Hattı",
-   "card": "9116528309",
+   "card": "383be19dcb",
    "durum": "3",
    "kod": "T7",
-   "pct": 50.56,
-   "ym": "2026-10"
+   "pct": 52.17,
+   "ym": "2026-11"
   },
   "39": {
    "acilis": "2030 sonrası",
@@ -723,11 +723,11 @@
   "69": {
    "acilis": "Aralık 2028",
    "ad": "Mahmutbey-Hastane",
-   "card": "a24febff1f",
+   "card": "1f79f09103",
    "durum": "3",
    "kod": "M7",
-   "pct": 57.5,
-   "ym": "2026-09"
+   "pct": 59.2,
+   "ym": "2026-11"
   },
   "7": {
    "acilis": "21 Ekim 2018",
