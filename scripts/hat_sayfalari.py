@@ -727,6 +727,12 @@ def find_stations(feat, durak_feats, hat_feats):
             continue
         tekil.append((along, d))
     mine = tekil
+    # Numaralar hattın adındaki sırayı izler ("Kirazlı-Halkalı Üniversite" → 1 Kirazlı).
+    # Uzatmaların adı mevcut uçla başladığından numara mevcut ağa bağlanan istasyondan başlar.
+    if ad_sirasina_ters(p['AD'], mine[0][1]['properties']['AD'] if mine else '',
+                        mine[-1][1]['properties']['AD'] if mine else ''):
+        mine.reverse()
+    bas = mine[0][0] if mine else 0
     hat_by = {}
     for f in hat_feats:
         hat_by.setdefault(f['properties']['KOD'], []).append(f['properties'])
@@ -755,8 +761,40 @@ def find_stations(feat, durak_feats, hat_feats):
         for a in akt:
             a['_st'] = d['properties']['AD']
         akt.sort(key=lambda a: (a['planli'], a['m']))
-        out.append({'n': n, 'ad': d['properties']['AD'], 'coord': c, 'km': along / 1000, 'aktarma': akt})
+        out.append({'n': n, 'ad': d['properties']['AD'], 'coord': c, 'km': abs(along - bas) / 1000, 'aktarma': akt})
     return out
+
+
+# Hat adındaki kısaltmaların istasyon adlarındaki açık hâli
+AD_KISALTMA = {'sgh': 'sabiha gökçen havalimanı'}
+AD_EKLERI = re.compile(r'\s+(hızlı\s+)?(metro|tramvay|füniküler|hrs)?\s*(hattı|uzatması)(\s+\d+\.\s*aşama)?$')
+
+def _ad_kelimeleri(s):
+    s = tr_lower(s)
+    for k, v in AD_KISALTMA.items():
+        s = re.sub(rf'\b{k}\b', v, s)
+    return [w for w in re.findall(r'[0-9a-zçğıöşü]+', s) if w not in ('mah', 'merkezi')]
+
+def _benzerlik(a, b):
+    """İki adın ortak kelime sayısı (Meydan/Meydanı, Habipler/Habibler gibi ek farkları eşleşir)."""
+    def es(x, y):
+        k = min(len(x), len(y), 4)
+        return x[:k] == y[:k] and (len(x) > 3 and len(y) > 3 or x == y)
+    bw = _ad_kelimeleri(b)
+    return sum(1 for x in _ad_kelimeleri(a) if any(es(x, y) for y in bw))
+
+def ad_sirasina_ters(hat_ad, ilk, son):
+    """Hattın adındaki ilk uç, istasyon dizisinin sonundaysa True."""
+    ic = re.search(r'\(([^()]*-[^()]*)\)', hat_ad)   # "Hızray (Beylikdüzü-SGH ...)"
+    ad = ic.group(1) if ic else re.sub(r'\([^()]*\)', '', hat_ad)
+    ad = AD_EKLERI.sub('', tr_lower(ad).strip())
+    uclar = [u.strip() for u in ad.split('-') if u.strip()]
+    if len(uclar) < 2 or not ilk or not son:
+        return False
+    bas, bit = uclar[0], uclar[-1]
+    duz = _benzerlik(bas, ilk) + _benzerlik(bit, son)
+    ters = _benzerlik(bas, son) + _benzerlik(bit, ilk)
+    return ters > duz
 
 
 def akt_phrase(a):

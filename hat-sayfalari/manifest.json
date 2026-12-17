@@ -3,8 +3,8 @@
  "sayfalar": {
   "1": {
    "slug": "m1b-kirazli-halkali-universite",
-   "lastmod": "2026-12-15",
-   "ozet": "76fa1c91e521"
+   "lastmod": "2026-12-17",
+   "ozet": "9e3650e01dd6"
   },
   "2": {
    "slug": "m7-hastane-esenyurt-meydan-uzatmasi",
@@ -13,8 +13,8 @@
   },
   "3": {
    "slug": "m7-yildiz-kabatas",
-   "lastmod": "2026-12-15",
-   "ozet": "e5c4fd84e758"
+   "lastmod": "2026-12-17",
+   "ozet": "7c2b8876daa9"
   },
   "6": {
    "slug": "m12-goztepe-umraniye-metro-hatti",
@@ -23,8 +23,8 @@
   },
   "29": {
    "slug": "m34-hizray-beylikduzu-sgh-hizli-metro-hatti",
-   "lastmod": "2026-12-15",
-   "ozet": "ab6fb6be2de0"
+   "lastmod": "2026-12-17",
+   "ozet": "94eb8796b70f"
   },
   "30": {
    "slug": "m7-esenyurt-meydan-saadetdere-uzatmasi",
@@ -33,13 +33,13 @@
   },
   "31": {
    "slug": "m5-sultanbeyli-kurtkoy-uzatmasi",
-   "lastmod": "2026-12-15",
-   "ozet": "b5c212a4c926"
+   "lastmod": "2026-12-17",
+   "ozet": "89cabb7644fe"
   },
   "34": {
    "slug": "t-uskudar-harem-tramvay-hatti",
-   "lastmod": "2026-12-15",
-   "ozet": "55ff3d50d4ad"
+   "lastmod": "2026-12-17",
+   "ozet": "6e495519c142"
   },
   "35": {
    "slug": "m2-haciosman-sariyer-uzatmasi",
@@ -58,8 +58,8 @@
   },
   "38": {
    "slug": "t7-feshane-bayrampasa-tramvay-hatti",
-   "lastmod": "2026-12-15",
-   "ozet": "e52f4b1e8e2e"
+   "lastmod": "2026-12-17",
+   "ozet": "c259723d7c76"
   },
   "39": {
    "slug": "t-esenler-davutpasa-tramvay-hatti",
@@ -73,8 +73,8 @@
   },
   "41": {
    "slug": "f-yildiz-ortakoy-funikuler-hatti",
-   "lastmod": "2026-12-15",
-   "ozet": "6ff528b73b0f"
+   "lastmod": "2026-12-17",
+   "ozet": "2247766488b5"
   },
   "42": {
    "slug": "m-ambarli-hadimkoy-metro-hatti",
@@ -83,8 +83,8 @@
   },
   "43": {
    "slug": "m-itu-kagithane-metro-hatti",
-   "lastmod": "2026-12-15",
-   "ozet": "4407451fb803"
+   "lastmod": "2026-12-17",
+   "ozet": "56585d974751"
   },
   "44": {
    "slug": "m-seyrantepe-alibeykoy-metro-hatti",
@@ -103,8 +103,8 @@
   },
   "50": {
    "slug": "m13-emek-sogutlucesme-uzatmasi",
-   "lastmod": "2026-12-15",
-   "ozet": "a4a97320b47c"
+   "lastmod": "2026-12-17",
+   "ozet": "57cc6803f116"
   },
   "51": {
    "slug": "t4-mescid-i-selam-pirincci-uzatmasi",
@@ -133,13 +133,13 @@
   },
   "57": {
    "slug": "m3-kocaeli-sgh-cayirova-metro-hatti",
-   "lastmod": "2026-12-15",
-   "ozet": "77ec471fa491"
+   "lastmod": "2026-12-17",
+   "ozet": "b4abf0e68414"
   },
   "60": {
    "slug": "m11-arnavutkoy-halkali",
-   "lastmod": "2026-12-15",
-   "ozet": "30a5d15a8d61"
+   "lastmod": "2026-12-17",
+   "ozet": "6c839fdf62f2"
   },
   "61": {
    "slug": "m1-kocaeli-darica-sahil-gebze-osb-metro-hatti",
@@ -148,8 +148,8 @@
   },
   "62": {
    "slug": "m-halkali-gayrettepe-sogutlucesme-metro-hatti",
-   "lastmod": "2026-12-15",
-   "ozet": "81f4551d7122"
+   "lastmod": "2026-12-17",
+   "ozet": "8c7be099449a"
   },
   "63": {
    "slug": "m-taksim-okmeydani-metro-hatti",
@@ -163,18 +163,18 @@
   },
   "66": {
    "slug": "m13-yenidogan-emek-metro-hatti",
-   "lastmod": "2026-12-15",
-   "ozet": "522e06905cba"
+   "lastmod": "2026-12-17",
+   "ozet": "25ad810be8c1"
   },
   "67": {
    "slug": "m5-samandira-merkez-sultanbeyli",
-   "lastmod": "2026-12-15",
-   "ozet": "b987a95956e1"
+   "lastmod": "2026-12-17",
+   "ozet": "6df37e69fd7b"
   },
   "68": {
    "slug": "f-avcilar-merkez-avcilar-sahil-funikuler-hatti",
-   "lastmod": "2026-12-15",
-   "ozet": "7e7dc0c4f29c"
+   "lastmod": "2026-12-17",
+   "ozet": "9b8dfddb6a09"
   },
   "69": {
    "slug": "m7-mahmutbey-hastane",
@@ -183,13 +183,13 @@
   },
   "70": {
    "slug": "m4-tavsantepe-kaynarca-merkez",
-   "lastmod": "2026-12-15",
-   "ozet": "aaf52b8d191d"
+   "lastmod": "2026-12-17",
+   "ozet": "6d417b3aa559"
   },
   "71": {
    "slug": "m1b-halkali-universite-halkali-uzatmasi",
-   "lastmod": "2026-12-15",
-   "ozet": "b98a0731e740"
+   "lastmod": "2026-12-17",
+   "ozet": "4a68646c7fa8"
   },
   "83": {
    "slug": "m4-kaynarca-merkez-icmeler-uzatmasi",
@@ -203,8 +203,8 @@
   },
   "160": {
    "slug": "m-kavacik-cengelkoy-altunizade-metro-hatti",
-   "lastmod": "2026-12-15",
-   "ozet": "f1863bf9ea2a"
+   "lastmod": "2026-12-17",
+   "ozet": "d6f9832e6526"
   },
   "178": {
    "slug": "m14-altunizade-yavuzturk-umraniye-spor-koyu-metro-hatti",
@@ -233,8 +233,8 @@
   },
   "260": {
    "slug": "m2-kocaeli-kocaeli-kuzey-hrs-hatti-2-asama-izmit-dogu-cengiz",
-   "lastmod": "2026-12-15",
-   "ozet": "a917e31c08f5"
+   "lastmod": "2026-12-17",
+   "ozet": "1ef9e8ab01a6"
   },
   "262": {
    "slug": "m2-kocaeli-kocaeli-kuzey-hrs-hatti-2-asama-tupras-petkim-ata",
