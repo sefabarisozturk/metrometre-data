@@ -656,12 +656,9 @@
   },
   "6": {
    "acilis": "19 Aralık 2026",
-   "ad": "Göztepe-Ümraniye Metro Hattı",
-   "card": "8fca7f69a8",
-   "durum": "3",
-   "kod": "M12",
-   "pct": 98.0,
-   "ym": "2026-11"
+   "ad": "Göztepe-Ümraniye",
+   "durum": "1",
+   "kod": "M12"
   },
   "60": {
    "acilis": "20 Haziran 2026",
