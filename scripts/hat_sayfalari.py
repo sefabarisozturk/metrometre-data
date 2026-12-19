@@ -761,7 +761,10 @@ def find_stations(feat, durak_feats, hat_feats):
         for a in akt:
             a['_st'] = d['properties']['AD']
         akt.sort(key=lambda a: (a['planli'], a['m']))
-        out.append({'n': n, 'ad': d['properties']['AD'], 'coord': c, 'km': abs(along - bas) / 1000, 'aktarma': akt})
+        dp = d['properties']
+        kapali = str(p.get('PR_DURUM')) == '1' and str(dp.get('PR_DURUM')) != '1'
+        out.append({'n': n, 'ad': dp['AD'], 'coord': c, 'km': abs(along - bas) / 1000, 'aktarma': akt,
+                    'kapali': kapali, 'acilis': (dp.get('PR_ACILIS') or '').strip() if kapali else ''})
     return out
 
 
@@ -872,7 +875,8 @@ def hero_side(p, durum_kod, durum, hedef, latest, months, runs):
     if durum_kod == '1' and re.match(r'^\d{4}-\d{2}-\d{2}', str(p.get('ACILIS') or '')):
         a = dt.date.fromisoformat(str(p['ACILIS'])[:10])
         ay = months_between(a, today)
-        num, unit = (str(ay // 12), 'yıldır') if ay >= 24 else (str(max(ay, 0)), 'aydır')
+        num, unit = ((str(ay // 12), 'yıldır') if ay >= 24 else (str(ay), 'aydır') if ay >= 1
+                     else (str(max((today - a).days, 1)), 'gündür'))
         return box('service', 'Hizmette', f'<!--v-->{num}<!--/v-->', unit, f'Açılış: <strong>{esc(date_long(a.isoformat()))}</strong>')
     # E
     cur = next((i for i, (_, k) in enumerate(ASAMALAR) if durum_kod in k), None)
@@ -911,7 +915,9 @@ def build_page(oid, hat, durak, overlay, cards, updated):
     runs = acilis_runs(months)
     stations = find_stations(feat, durak, hat)
     durum_kod = str(p.get('PR_DURUM'))
-    durum = latest.get('durum') or DURUM_LABEL.get(durum_kod, '')
+    # Durum GeoJSON'da işletme/kapandı ise tablodaki son satır (ör. açılış öncesi "İnşa aşamasında") geçersizdir
+    durum = (DURUM_LABEL[durum_kod] if durum_kod in ('0', '1') else
+             latest.get('durum') or DURUM_LABEL.get(durum_kod, ''))
     kurum = p.get('PR_KURUM') or ''
     pct, pct_ym = latest.get('pct'), latest.get('pct_ym')
     asama = asama_of(str(p.get('PR_DURUM')))
@@ -962,6 +968,13 @@ def build_page(oid, hat, durak, overlay, cards, updated):
 
     # ── SSS
     st_names = ', '.join(s['ad'] for s in stations)
+    kapali = [s for s in stations if s.get('kapali')]
+    kapali_acilis = {s['acilis'] for s in kapali}
+    kapali_cumle = ((f" {' ve '.join(s['ad'] for s in kapali)} "
+                     + ('istasyonları' if len(kapali) > 1 else 'istasyonu') + ' henüz hizmete açılmamıştır'
+                     + (f" (açılış hedefi: {next(iter(kapali_acilis))})."
+                        if len(kapali_acilis) == 1 and next(iter(kapali_acilis)) else '.'))
+                    if kapali else '')
     akt_now = [(s, a) for s in stations for a in s['aktarma'] if not a['planli']]
     akt_plan = [(s, a) for s in stations for a in s['aktarma'] if a['planli']]
     akt_cumle = ''
@@ -991,7 +1004,8 @@ def build_page(oid, hat, durak, overlay, cards, updated):
     faq = [s1,
         (f"{kod_ref} hattının güzergâhı ve istasyonları nelerdir?",
          f"Hat yaklaşık {fmt_km(p['MESAFE'])} km uzunluğundadır."
-         + (f" Hatta {len(stations)} istasyon bulunmaktadır: {st_names}." if stations else '')),
+         + (f" Hatta {len(stations)} istasyon bulunmaktadır: {st_names}." if stations else '')
+         + kapali_cumle),
         (f"{kod_ref} hangi hatlarla aktarma sağlayacak?" if asama != 'isletme' else f"{kod_ref} hangi hatlarla aktarma sağlıyor?",
          akt_cumle if stations else ''),
         (f"{kod_ref} hattında inşaat ne aşamada?",
@@ -1105,7 +1119,10 @@ def build_page(oid, hat, durak, overlay, cards, updated):
             f'{("<em>yapımda</em>" if a["durum"] in YAPIM else "<em>planlanan</em>") if a["planli"] else ""}</span>'
             for a in s['aktarma'])
         st_items.append(f'<li data-n="{s["n"]}"><span class="st-badge" style="--c:{stroke}">{s["n"]}</span>'
-                        f'<span class="st-ad">{esc(s["ad"])}</span><span class="st-akt">{chips}</span></li>')
+                        f'<span class="st-ad">{esc(s["ad"])}'
+                        + (f'<em class="st-kapali">henüz açılmadı{" · " + esc(s["acilis"]) if s["acilis"] else ""}</em>'
+                           if s.get('kapali') else '')
+                        + f'</span><span class="st-akt">{chips}</span></li>')
 
     gel = []
     acilis_by_ym = {}
@@ -1394,6 +1411,7 @@ h1 {{ font-size:24px; font-weight:700; line-height:1.18; letter-spacing:-0.03em;
 .st-badge {{ position:relative; z-index:1; width:22px; height:22px; border-radius:50%; background:#fff; border:2px solid var(--c);
   display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; }}
 .st-ad {{ font-size:12.5px; font-weight:600; }}
+.st-kapali {{ font-style:normal; font-weight:500; font-size:11px; color:var(--text-dim); margin-left:6px; }}
 .st-akt {{ grid-column:2; display:flex; gap:4px; flex-wrap:wrap; }}
 .st-akt:empty {{ display:none; }}
 .akt {{ display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:600; padding:1px 7px 1px 2px;
