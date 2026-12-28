@@ -380,8 +380,26 @@ def erisim_bolumu(e, color):
             f'</div></section>')
 
 
+def kollari_birlestir(hat):
+    """Aynı kod ve adla birden çok kayıtta duran yapım/proje hattını (ana hat + kol) ilk kayıtta toplar.
+    Her kayıt yalnızca kendi kesimini taşıdığından uzunluk ve istasyon sayısı toplanır."""
+    ilk = {}
+    for f in sorted(hat, key=lambda f: int(f['properties']['OBJECTID'])):
+        q = f['properties']
+        if str(q.get('PR_DURUM')) in ('0', '1') or not f.get('geometry'):
+            continue
+        ana = ilk.setdefault((q['KOD'], q['AD']), f)
+        if ana is f:
+            continue
+        ana['geometry'] = {'type': 'MultiLineString',
+                           'coordinates': line_parts(ana['geometry']) + line_parts(f['geometry'])}
+        for alan in ('MESAFE', 'ISTASYON'):
+            ana['properties'][alan] = (ana['properties'].get(alan) or 0) + (q.get(alan) or 0)
+    return hat
+
 def load(repo):
-    hat = json.loads((repo / 'RAYLI_SISTEM_HAT_LN.geojson').read_text(encoding='utf-8'))['features']
+    hat = kollari_birlestir(
+        json.loads((repo / 'RAYLI_SISTEM_HAT_LN.geojson').read_text(encoding='utf-8'))['features'])
     durak = json.loads((repo / 'RAYLI_SISTEM_DURAK_PT.geojson').read_text(encoding='utf-8'))['features']
     with open(repo / 'overlay.csv', encoding='utf-8') as f:
         overlay = list(csv.DictReader(f))
@@ -688,20 +706,46 @@ def build_map(feat, stations, hat_feats, durak_feats):
     min_gap = min((math.hypot(a[0] - b[0], a[1] - b[1]) for a, b in zip(pts, pts[1:])), default=99)
     numbered = min_gap >= 18
     ink = esc(darken_for_contrast(me["RENK_HEX"]))
+    son_no = sum(1 for s in stations if not s['bag'])
     for s, (x, y) in zip(stations, pts):
-        if numbered:
-            g.append(f'<g class="st" data-n="{s["n"]}"><circle cx="{x:.1f}" cy="{y:.1f}" r="8.5" fill="#fff" '
+        if s['bag']:    # önceki kesimin istasyonu: numarasız küçük nokta
+            g.append(f'<g class="st" data-n="{s["sira"]}"><circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="#fff" '
+                     f'stroke="{ink}" stroke-width="2"/></g>')
+        elif numbered:
+            g.append(f'<g class="st" data-n="{s["sira"]}"><circle cx="{x:.1f}" cy="{y:.1f}" r="8.5" fill="#fff" '
                      f'stroke="{ink}" stroke-width="2"/>'
                      f'<text x="{x:.1f}" y="{y + 3.6:.1f}" text-anchor="middle" class="st-n">{s["n"]}</text></g>')
         else:   # sık istasyonlu hat: numaralar listede, haritada yalnız nokta (uçlar numaralı)
-            uc = s['n'] in (1, len(stations))
-            g.append(f'<g class="st" data-n="{s["n"]}"><circle cx="{x:.1f}" cy="{y:.1f}" r="{7.5 if uc else 4}" '
+            uc = s['n'] in (1, son_no)
+            g.append(f'<g class="st" data-n="{s["sira"]}"><circle cx="{x:.1f}" cy="{y:.1f}" r="{7.5 if uc else 4}" '
                      f'fill="#fff" stroke="{ink}" stroke-width="{2 if uc else 1.8}"/>'
                      + (f'<text x="{x:.1f}" y="{y + 3.3:.1f}" text-anchor="middle" class="st-n">{s["n"]}</text>' if uc else '')
                      + '</g>')
     return (f'<svg class="mini-map" viewBox="0 0 {W} {H}" role="img" '
             f'aria-label="{esc(me["KOD"])} güzergâhı ve numaralı istasyonları">{"".join(g)}</svg>')
 
+
+# Küçük = önce açılan. Uçtaki istasyonun hangi kesime ait olduğunu bulmak için
+ASAMA_SIRA = {'1': 0, '2': 1, '3': 2, '4': 2, '5': 3, '6': 4, '7': 5, '8': 6}
+
+def baglanti_ucu(duraklar, p):
+    """Kesimin bağlandığı, ama kesimle birlikte açılmayan uç istasyonun sırası; yoksa None.
+    ISTASYON alanı yalnızca kesimin kendi istasyonlarını sayar (ör. Mahmutbey–Hastane: 5). Güzergâhta
+    bir fazla durak varsa o durak önceki kesimindir: bugün açıktır ya da daha önce açılacaktır."""
+    if len(duraklar) - int(p.get('ISTASYON') or 0) != 1:
+        return None
+    son = len(duraklar) - 1
+    if str(p.get('PR_DURUM')) == '1':
+        once = lambda i: str(duraklar[i].get('ACILIS') or '9')[:10] < str(p.get('ACILIS') or '')[:10]
+    else:
+        once = lambda i: ASAMA_SIRA.get(str(duraklar[i].get('PR_DURUM')), 9) < ASAMA_SIRA.get(str(p.get('PR_DURUM')), 9)
+    return son if once(son) and not once(0) else 0
+
+def baglanti_notu(p, durak):
+    if str(p.get('PR_DURUM')) == '1':
+        return 'önceki etap'
+    durum = str(durak.get('PR_DURUM'))
+    return 'açık' if durum == '1' else 'yapımda' if durum in YAPIM else 'planlanan'
 
 def find_stations(feat, durak_feats, hat_feats):
     p = feat['properties']
@@ -716,7 +760,9 @@ def find_stations(feat, durak_feats, hat_feats):
         if p['KOD'] in ('M', 'T', 'F', 'B') and str(dp.get('PR_DURUM')) != str(p.get('PR_DURUM')):
             continue
         off, along = project_on(parts, d['geometry']['coordinates'])
-        if off < 150:   # aynı kodlu başka etapların istasyonlarını dışarıda bırak
+        # Aynı kodlu başka etapların istasyonlarını dışarıda bırak. Numarasız kodda sınır daha dar:
+        # yakından geçen başka projenin durağı bu hatta sayılmasın (ör. 160'a Küçüksu Caddesi, 82 m)
+        if off < (60 if p['KOD'] in GENEL_KOD else 150):
             mine.append((along, d))
     mine.sort(key=lambda x: x[0])
     # aynı adlı ve birbirine yakın istasyonlar (aynı kodlu farklı projelerin ortak durağı) tek sayılır
@@ -736,8 +782,10 @@ def find_stations(feat, durak_feats, hat_feats):
     hat_by = {}
     for f in hat_feats:
         hat_by.setdefault(f['properties']['KOD'], []).append(f['properties'])
-    out = []
-    for n, (along, d) in enumerate(mine, 1):
+    bag = baglanti_ucu([d['properties'] for _, d in mine], p)
+    out, n = [], 0
+    for i, (along, d) in enumerate(mine):
+        n += i != bag
         c = d['geometry']['coordinates']
         akt, seen = [], set()
         for o in durak_feats:
@@ -763,7 +811,8 @@ def find_stations(feat, durak_feats, hat_feats):
         akt.sort(key=lambda a: (a['planli'], a['m']))
         dp = d['properties']
         kapali = str(p.get('PR_DURUM')) == '1' and str(dp.get('PR_DURUM')) != '1'
-        out.append({'n': n, 'ad': dp['AD'], 'coord': c, 'km': abs(along - bas) / 1000, 'aktarma': akt,
+        out.append({'n': '' if i == bag else n, 'sira': i + 1, 'bag': baglanti_notu(p, dp) if i == bag else '',
+                    'ad': dp['AD'], 'coord': c, 'km': abs(along - bas) / 1000, 'aktarma': akt,
                     'kapali': kapali, 'acilis': (dp.get('PR_ACILIS') or '').strip() if kapali else ''})
     return out
 
@@ -874,10 +923,11 @@ def hero_side(p, durum_kod, durum, hedef, latest, months, runs):
     # D
     if durum_kod == '1' and re.match(r'^\d{4}-\d{2}-\d{2}', str(p.get('ACILIS') or '')):
         a = dt.date.fromisoformat(str(p['ACILIS'])[:10])
-        ay = months_between(a, today)
+        ay = months_between(a, today) - (today.day < a.day)     # dolmamış ay sayılmaz
         num, unit = ((str(ay // 12), 'yıldır') if ay >= 24 else (str(ay), 'aydır') if ay >= 1
                      else (str(max((today - a).days, 1)), 'gündür'))
-        return box('service', 'Hizmette', f'<!--v-->{num}<!--/v-->', unit, f'Açılış: <strong>{esc(date_long(a.isoformat()))}</strong>')
+        return box('service', 'Hizmette', f'<!--v-->{num}<!--/v-->', f'<!--v-->{unit}<!--/v-->',
+                   f'Açılış: <strong>{esc(date_long(a.isoformat()))}</strong>', f' data-acilis="{a.isoformat()}"')
     # E
     cur = next((i for i, (_, k) in enumerate(ASAMALAR) if durum_kod in k), None)
     if cur is not None:
@@ -967,7 +1017,11 @@ def build_page(oid, hat, durak, overlay, cards, updated):
                    f"belirtilmektedir." if hedef else '')
 
     # ── SSS
-    st_names = ', '.join(s['ad'] for s in stations)
+    kendi = [s for s in stations if not s['bag']]      # kesimle birlikte açılan istasyonlar
+    st_names = ', '.join(s['ad'] for s in kendi)
+    bag_sifat = {'açık': 'bugün açık olan', 'yapımda': 'yapımı süren', 'önceki etap': 'önceki etapta açılan'}
+    bag_cumle = ''.join(f" Kesim, {bag_sifat.get(s['bag'], s['bag'])} {s['ad']} istasyonuna bağlanmaktadır."
+                        for s in stations if s['bag'])
     kapali = [s for s in stations if s.get('kapali')]
     kapali_acilis = {s['acilis'] for s in kapali}
     kapali_cumle = ((f" {' ve '.join(s['ad'] for s in kapali)} "
@@ -1004,8 +1058,8 @@ def build_page(oid, hat, durak, overlay, cards, updated):
     faq = [s1,
         (f"{kod_ref} hattının güzergâhı ve istasyonları nelerdir?",
          f"Hat yaklaşık {fmt_km(p['MESAFE'])} km uzunluğundadır."
-         + (f" Hatta {len(stations)} istasyon bulunmaktadır: {st_names}." if stations else '')
-         + kapali_cumle),
+         + (f" Hatta {len(kendi)} istasyon bulunmaktadır: {st_names}." if stations else '')
+         + bag_cumle + kapali_cumle),
         (f"{kod_ref} hangi hatlarla aktarma sağlayacak?" if asama != 'isletme' else f"{kod_ref} hangi hatlarla aktarma sağlıyor?",
          akt_cumle if stations else ''),
         (f"{kod_ref} hattında inşaat ne aşamada?",
@@ -1090,7 +1144,8 @@ def build_page(oid, hat, durak, overlay, cards, updated):
         metrics = [m for m in metrics if m[1] != 'Açılış hedefi']
         metrics.insert(1 if pct is not None else 0, (date_long(acilis_tarihi), 'Açılış', ''))
     metrics.append((f"{fmt_km(p['MESAFE'])} km", 'Uzunluk', tur))
-    if stations: metrics.append((str(len(stations)), 'İstasyon', f"{len({id(x[0]) for x in akt_now})} aktarma istasyonu" if akt_now else ''))
+    akt_ist = len({id(s) for s, _ in akt_now if not s['bag']})
+    if stations: metrics.append((str(len(kendi)), 'İstasyon', f"{akt_ist} aktarma istasyonu" if akt_ist else ''))
     metrics_html = ''.join(
         f'<div class="metric"><div class="metric-val">{esc(v)}</div><div class="metric-lbl">{esc(l)}</div>'
         f'{f"<div class=metric-sub>{esc(s)}</div>" if s else ""}</div>' for v, l, s in metrics)
@@ -1118,10 +1173,11 @@ def build_page(oid, hat, durak, overlay, cards, updated):
             f'{icon(a["ikon"], kod_goster(a["kod"]), a["renk"], 16)}{esc(KOD_AD.get(a["kod"], kod_goster(a["kod"])))}'
             f'{("<em>yapımda</em>" if a["durum"] in YAPIM else "<em>planlanan</em>") if a["planli"] else ""}</span>'
             for a in s['aktarma'])
-        st_items.append(f'<li data-n="{s["n"]}"><span class="st-badge" style="--c:{stroke}">{s["n"]}</span>'
+        st_items.append(f'<li data-n="{s["sira"]}"{" class=bag" if s["bag"] else ""}><span class="st-badge{" bag" if s["bag"] else ""}" style="--c:{stroke}">{s["n"]}</span>'
                         f'<span class="st-ad">{esc(s["ad"])}'
                         + (f'<em class="st-kapali">henüz açılmadı{" · " + esc(s["acilis"]) if s["acilis"] else ""}</em>'
                            if s.get('kapali') else '')
+                        + (f'<em class="st-kapali">{esc(s["bag"])}</em>' if s['bag'] else '')
                         + f'</span><span class="st-akt">{chips}</span></li>')
 
     gel = []
@@ -1178,7 +1234,7 @@ def build_page(oid, hat, durak, overlay, cards, updated):
                      if has_chart else '')
     gel_section = (f'<section id="s-gl" aria-labelledby="h-gl"><h2 class="sec-lbl" id="h-gl">Aylık gelişmeler</h2>'
                    f'<ol class="panel gelismeler">{"".join(gel)}</ol></section>' if gel else '')
-    st_note = f"{fmt_km(p['MESAFE'])} km" + (f", {len(stations)} istasyon" if stations else '')
+    st_note = f"{fmt_km(p['MESAFE'])} km" + (f", {len(kendi)} istasyon" if stations else '')
     crumb_tab = {'yapim': 'yapımı süren hatlar', 'proje': 'proje aşamasındaki hatlar', 'isletme': 'işletmedeki hatlar'}[asama]
     sekme = asama
     harita_url = f"/#{il_hash}tab={sekme}&hat={oid}"
@@ -1407,9 +1463,12 @@ h1 {{ font-size:24px; font-weight:700; line-height:1.18; letter-spacing:-0.03em;
 .stations li::before {{ content:""; position:absolute; left:24px; top:0; bottom:0; width:3px; background:var(--line); }}
 .stations li:first-child::before {{ top:50%; }}
 .stations li:last-child::before {{ bottom:50%; }}
+.stations li.bag:first-child::before {{ top:14px; }}
+.stations li.bag:last-child::before {{ bottom:auto; height:14px; }}
 .stations li.on {{ background:var(--surface-2); }}
 .st-badge {{ position:relative; z-index:1; width:22px; height:22px; border-radius:50%; background:#fff; border:2px solid var(--c);
   display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; }}
+.st-badge.bag {{ width:14px; height:14px; justify-self:center; }}   /* önceki kesimin istasyonu: numarasız */
 .st-ad {{ font-size:12.5px; font-weight:600; }}
 .st-kapali {{ font-style:normal; font-weight:500; font-size:11px; color:var(--text-dim); margin-left:6px; }}
 .st-akt {{ grid-column:2; display:flex; gap:4px; flex-wrap:wrap; }}
@@ -1587,6 +1646,15 @@ footer {{ max-width:1100px; margin:0 auto; padding:4px 16px 32px; font-size:11px
     else if(d === 0){{ head.textContent = 'Açılış hedefi'; num.innerHTML = '<b>Bugün</b><span></span>'; }}
     else {{ cd.className = 'side pace flat'; head.textContent = 'Açıklanan tarih geçti';
            num.innerHTML = '<b>' + (-d) + '</b><span>gün</span>'; }}
+  }}
+  // Hizmet süresi: sayfa her gün yeniden yazılmadığı için burada hesaplanır (hero_side ile aynı kural)
+  var hz = document.querySelector('.side[data-acilis]');
+  if(hz){{
+    var a = hz.dataset.acilis.split('-').map(Number), b = new Date(Date.now() + 108e5);   // İstanbul, UTC+3
+    var gun = Math.floor((b - Date.UTC(a[0], a[1] - 1, a[2])) / 864e5);
+    var ay = (b.getUTCFullYear() - a[0]) * 12 + b.getUTCMonth() + 1 - a[1] - (b.getUTCDate() < a[2] ? 1 : 0);
+    var sure = ay >= 24 ? [Math.floor(ay / 12), 'yıldır'] : ay >= 1 ? [ay, 'aydır'] : [Math.max(gun, 1), 'gündür'];
+    hz.querySelector('.cd-num').innerHTML = '<b>' + sure[0] + '</b><span>' + sure[1] + '</span>';
   }}
   // Bağlantıyı kopyala
   var cp = document.getElementById('copy');

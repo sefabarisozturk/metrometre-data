@@ -2068,9 +2068,8 @@ const PROJE_ADIMLARI = ['Etüt projesi', 'Uygulama projesi', 'Yapım'];
 const PROJE_ASAMA_BILINMIYOR = { sira:0, ad:'Aşama belirtilmemiş', adim:['todo','todo','todo'] };
 
 // Bir projenin kayıtları: aynı kod + ad tek proje sayılır. Bir hat GeoJSON'da
-// birden çok kayıt olarak durabilir (ör. Ümraniye–Kavacık–Beykoz: ana hat + kol +
-// geometrisiz kayıt); her kayıt hattın TOPLAM uzunluğunu taşıdığından uzunluk ve
-// istasyon toplanmaz, en büyük değer alınır.
+// birden çok kayıt olarak durabilir (ör. Ümraniye–Kavacık–Beykoz: ana hat + kol);
+// her kayıt yalnızca kendi kesimini taşıdığından uzunluk ve istasyon toplanır.
 function projeId(p){ return [p?.KOD, trFold(p?.AD)].map(v => String(v ?? '').trim()).join('|'); }
 function projeFeaturesOf(f){
   if(!f) return [];
@@ -2095,8 +2094,8 @@ function getProjeler(){
     const kod  = String(rep.KOD || '').trim();
     out.push({
       key, features, repF, rep, ad, kod,
-      km:  Math.max(0, ...props.map(p => parseFloat(p.MESAFE)   || 0)),
-      ist: Math.max(0, ...props.map(p => parseFloat(p.ISTASYON) || 0)),
+      km:  props.reduce((s,p) => s + (parseFloat(p.MESAFE)   || 0), 0),
+      ist: props.reduce((s,p) => s + (parseFloat(p.ISTASYON) || 0), 0),
       asama: PROJE_ASAMA[String(rep.PR_DURUM ?? '')] || PROJE_ASAMA_BILINMIYOR,
       kurum: String(rep.PR_KURUM || '').trim() || 'Kurum belirtilmemiş',
       acilis: String(rep.PR_ACILIS || '').trim(),
@@ -2257,7 +2256,6 @@ let allDuraklar     = [];
 //                                     series:[{ ym:'2026-02', pct:96 }, …] (ym artan) }
 // OBJECTID anahtar çünkü KOD benzersiz değil (örn. M7 iki ayrı hatta).
 let progressByOid   = new Map();
-let progressMonths  = [];     // tüm hatları kapsayan benzersiz, sıralı YIL_AY listesi
 let activeTab       = 'yapim';
 // Etkin il. Sayfa açılırken adresteki #il=… okunur (harita ilk o ile açılsın diye);
 // veri gelince prepareIller ile doğrulanır.
@@ -4196,14 +4194,6 @@ function renderCards(){
     a.innerHTML = `<span class="bs-lbl">${esc(ay)}</span><span class="bs-txt">${esc(sonBulten.baslik || 'Ayın gelişmeleri')}</span><span class="bs-ok" aria-hidden="true">→</span>`;
     list.appendChild(a);
   }
-  // Yapım sekmesinde verinin hangi döneme ait olduğu liste üstünde belirtilir
-  const asof = latestDataYM();
-  if(activeTab === 'yapim' && asof){
-    const note = document.createElement('div');
-    note.className = 'list-note';
-    note.innerHTML = `Fiziki ilerleme verileri <strong>${esc(ymLong(asof))}</strong> itibarıyladır.`;
-    list.appendChild(note);
-  }
 
   const addCard = ({ f, p }) => {
     const renk  = normHex(p.RENK_HEX) || '#9B9B9B';
@@ -5236,7 +5226,7 @@ function ymLabel(ym){
   return `${TR_MON_SHORT[parseInt(mo,10)-1]} ${y.slice(2)}`;
 }
 
-// Ham CSV metnini parse edip progressByOid / progressMonths doldurur.
+// Ham CSV metnini parse edip progressByOid doldurur.
 // İKİ FORMAT otomatik algılanır:
 //   • UZUN  : her satır = bir hat + bir ay (YilAy + Ilerleme sütunları). Önerilen.
 //   • GENİŞ : ay başlıkları sütun olur ("Şubat 2026" / "2026-02"). Geriye uyumluluk.
@@ -5271,7 +5261,6 @@ function parseProgressCSV(textContent){
   const iLink = headNormP.findIndex(h => ['kaynaklink','kaynakurl','kaynakbaglanti','link','url','baglanti'].includes(h));
 
   const byOid    = new Map();
-  const monthSet = new Set();
   let autoKey = 0;  // OBJECTID yoksa satır bazlı yedek anahtar
 
   // Bir kayda nokta ekleyen ortak yardımcı (her iki format da kullanır)
@@ -5294,7 +5283,6 @@ function parseProgressCSV(textContent){
     }
     else rec.series.push({ ym, pct, note: note || '', src: src || '', link: link || '' });
     if(meta.durum) rec.durum = meta.durum;   // en güncel durumu yansıt
-    monthSet.add(ym);
   }
 
   if(iYm >= 0 && iPct >= 0){
@@ -5383,7 +5371,6 @@ function parseProgressCSV(textContent){
   for(const [k,rec] of byOid){ if(!rec.series.length) byOid.delete(k); }
 
   progressByOid  = byOid;
-  progressMonths = Array.from(monthSet).sort((a,b) => a.localeCompare(b));
   return progressByOid.size > 0;
 }
 
@@ -5407,24 +5394,17 @@ async function fetchOverlayText(){
   }
 }
 
-// İndirilmiş CSV metninden aylık seriyi kurar (progressByOid / progressMonths).
+// İndirilmiş CSV metninden aylık seriyi kurar (progressByOid).
 // Metin yoksa ya da biçimi tanınmazsa seriler boşaltılır; grafik butonu gizlenir.
 function applyProgressText(text){
   progressByOid  = new Map();
-  progressMonths = [];
   if(!text) return;
   try {
     parseProgressCSV(text);
   } catch(e){
     console.warn('applyProgressText: aylık ilerleme verisi ayrıştırılamadı.', e);
     progressByOid  = new Map();
-    progressMonths = [];
   }
-}
-
-// Paneldeki en güncel veri dönemi ('YYYY-MM'); aylık veri yoksa null.
-function latestDataYM(){
-  return progressMonths.length ? progressMonths[progressMonths.length - 1] : null;
 }
 
 // 'YYYY-MM' → "Ağustos 2026"
