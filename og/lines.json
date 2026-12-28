@@ -588,11 +588,11 @@
   "49": {
    "acilis": "Haziran 2027",
    "ad": "Pendik Merkez-Fevzi Çakmak",
-   "card": "8d194d13aa",
+   "card": "231fa1295b",
    "durum": "3",
    "kod": "M10",
-   "pct": 93.0,
-   "ym": "2026-11"
+   "pct": 94.5,
+   "ym": "2026-12"
   },
   "5": {
    "acilis": "26 Şubat 2024",
@@ -720,11 +720,11 @@
   "69": {
    "acilis": "Aralık 2028",
    "ad": "Mahmutbey-Hastane",
-   "card": "1f79f09103",
+   "card": "17e0a4ff5e",
    "durum": "3",
    "kod": "M7",
-   "pct": 59.2,
-   "ym": "2026-11"
+   "pct": 61.0,
+   "ym": "2026-12"
   },
   "7": {
    "acilis": "21 Ekim 2018",
@@ -735,11 +735,11 @@
   "70": {
    "acilis": "Haziran 2027",
    "ad": "Tavşantepe-Kaynarca Merkez",
-   "card": "55ef31b2d0",
+   "card": "42f419ddb9",
    "durum": "3",
    "kod": "M4",
-   "pct": 93.0,
-   "ym": "2026-11"
+   "pct": 94.5,
+   "ym": "2026-12"
   },
   "71": {
    "acilis": "2030 sonrası",
@@ -772,5 +772,5 @@
    "kod": "M4"
   }
  },
- "veri_donemi": "2026-11"
+ "veri_donemi": "2026-12"
 }
